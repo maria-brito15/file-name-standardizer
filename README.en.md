@@ -1,132 +1,78 @@
-<div align="center">
+# File name standardizer
 
-# 🌸 File Name Standardizer
+[Português](README.md) · **English**
 
-**turn messy titles into clean file names — instantly.**
+A web tool that turns messy titles into clean file names: just paste, choose the format and copy.
 
-*no installs · no accounts · no fluff · just paste and copy*
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 
-[🇧🇷 ler em português](README.md) · [open the app →](https://maria-brito15.github.io/file-name-standardizer/index.en.html)
+**Demo:** https://maria-brito15.github.io/file-name-standardizer/index.en.html
 
-</div>
+![Application interface](interface.png)
 
----
+## Features
 
-## ✨ why this exists
+- Four output formats, shown side by side
+- One-click copy
+- History of the last 30 conversions
+- Light and dark theme
+- Interface in Portuguese and English
 
-you know that moment when you have a perfectly good title like:
+## Tech stack
 
-> *"Application of Integrals and Fourier Transform in Automatic Audio to Sheet Music Transcription"*
+| Layer | Choice |
+|---|---|
+| Interface | HTML and CSS |
+| Logic | JavaScript, no dependencies |
+| Storage | `localStorage` |
+| Hosting | GitHub Pages |
 
-and you need it to become a file name your OS, terminal, and Git won't throw a fit about?
+## Why it exists
 
-doing it by hand is **tedious** — strip the accents, swap spaces for underscores, lowercase everything, inevitably miss something. asking an LLM every single time gets old fast too — open a new tab, type the request, copy the result... for something that should just *be a button*.
+Removing accents, replacing spaces with underscores and lowercasing everything is tedious by hand, and asking an AI every time gets tiring too. It should be just one button. The inspiration was [Convert Case](https://convertcase.net/), but focused on file names.
 
-tools like **[Convert Case](https://convertcase.net/)** nail this philosophy: paste, pick, copy, done. no spinner, no signup, no nonsense. this tool does the same thing, but built specifically for file naming.
+## Formats
 
----
+| Format | What it does | Example |
+|---|---|---|
+| Full | Keeps every word | `aplicacao_de_integrais_e_transformada_de_fourier` |
+| Summarized | Removes articles and prepositions | `aplicacao_integrais_transformada_fourier` |
+| Compact | Keeps the first 5 keywords | `aplicacao_integrais_transformada_fourier_transcricao` |
+| Abbreviated | Uses the first 4 letters of each word | `apli_inte_tran_four_tran` |
 
-## 🚀 usage
+All of them support a date prefix (`YYYYMMDD`), uppercase letters and hyphens instead of underscores.
 
-**online** — no install needed, just open the link:
+## Getting started
 
-> 🔗 [maria-brito15.github.io/file-name-standardizer/index.en.html](https://maria-brito15.github.io/file-name-standardizer/index.en.html)
-
-**locally** — clone the repo and open the file directly in any browser:
+Use the [online version](https://maria-brito15.github.io/file-name-standardizer/index.en.html), or download the project and open `index.en.html` in your browser:
 
 ```bash
 git clone https://github.com/maria-brito15/file-name-standardizer.git
-# then open index.en.html in your browser
+cd file-name-standardizer
 ```
 
+## Project structure
+
 ```
-paste a title  →  pick a format  →  copy  →  done
+index.html      # Portuguese version
+index.en.html   # English version
+script.js       # normalization, formats and history
+style.css       # theme and layout
 ```
+
+## How it works
+
+The text goes through independent steps in `script.js`:
+
+1. `TextNormalizer` removes accents and special characters.
+2. `StopWords` filters out articles and prepositions.
+3. `ConversionStrategies` applies the chosen format.
+4. `OutputFormatter` handles the separator, uppercase and date.
+
+To create a format, just add a key to `ConversionStrategies`.
 
 ---
 
-## 🗂️ output formats
-
-| format | what it does | example output |
-| --- | --- | --- |
-| **full** | every word, nothing left out | `application_of_integrals_and_fourier_transform` |
-| **shortened** | drops articles & prepositions | `application_integrals_fourier_transform` |
-| **compact** | top 5 keywords only | `application_integrals_fourier_transform_audio` |
-| **abbreviated** | first 4 chars of each word | `appl_inte_four_tran_audi` |
-
----
-
-## 🎛️ extra options
-
-mix and match freely:
-
-- 🗓️ **timestamp** — prepend today as `YYYYMMDD`
-- 🔠 **uppercase** — shout it if you want
-- **-** **hyphens** — prefer dashes over underscores
-
-example with all three on compact mode:
-
-```
-20250607-application-integrals-fourier-transform-audio
-```
-
----
-
-## 💅 interface features
-
-- **result tab** — your output, ready to copy in one click
-- **all versions tab** — all 4 formats side by side, each copyable
-- **history** — last 30 conversions live in `localStorage` between sessions
-- **restore from history** — click any past entry to bring it back
-- **dark / light theme** — toggle top-right, preference remembered
-
----
-
-## 🏗️ code architecture
-
-vanilla JS, zero dependencies, SOLID principles throughout:
-
-```
-TextNormalizer          strips accents + special characters
-StopWords               filters articles and prepositions (English)
-ConversionStrategies    the 4 strategies as an open/closed object (OCP)
-OutputFormatter         handles separator, case, and timestamp
-convert()               wires the pipeline together, owns no logic
-```
-
-adding a new format = adding one key to `ConversionStrategies`. nothing else changes.
-
----
-
-## 🛠️ tech stack
-
-```
-HTML5  ·  CSS3 custom properties  ·  vanilla JS ES6+
-JetBrains Mono + Syne  ·  localStorage  ·  zero build step
-```
-
----
-
-## 📁 project structure
-
-```
-index.en.html     ← you are here (EN)
-index.html          portuguese version
-interface.png       app screenshot
-README.en.md        this file
-README.md           portuguese docs
-```
-
----
-
-## 🖼️ interface
-
-![app interface](interface.png)
-
----
-
-<div align="center">
-
-made with 💙 · runs in any browser · no internet needed after first load
-
-</div>
+Developed by [Maria Brito](https://mariabdev.netlify.app/)
