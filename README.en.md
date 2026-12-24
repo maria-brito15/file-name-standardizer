@@ -75,4 +75,4 @@ To create a format, just add a key to `ConversionStrategies`.
 
 ---
 
-Developed by [Maria Brito](https://mariabdev.netlify.app/)
+Developed by [Maria Brito](https://dudabrito.netlify.app/)
