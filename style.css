@@ -581,6 +581,64 @@ textarea::placeholder {
   font-size: 12px;
 }
 
+.coffee {
+  width: 100%;
+  max-width: 780px;
+  margin-top: 40px;
+  padding: 24px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.coffee h2 {
+  font-family: var(--display);
+  font-size: 18px;
+}
+
+.coffee p {
+  margin: 8px 0 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.coffee-btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.coffee-btn:hover {
+  background: var(--accent-bg-hover);
+}
+
+.coffee-btn--top {
+  width: fit-content;
+  background: var(--accent);
+  color: #1a0a12;
+}
+
+:root.light .coffee-btn--top {
+  color: #ffffff;
+}
+
+.coffee-btn--top:hover {
+  background: var(--accent-dim);
+}
+
+.coffee-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 footer {
   margin-top: 50px;
   font-size: 10px;
