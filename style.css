@@ -804,3 +804,10 @@ footer {
     margin-top: 40px;
   }
 }
+
+.kofi {
+  width: auto;
+  height: 1.6em;
+  margin-right: 0.5em;
+  vertical-align: middle;
+}
