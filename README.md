@@ -76,3 +76,5 @@ Para criar um formato, basta acrescentar uma chave em `ConversionStrategies`.
 ---
 
 Desenvolvido por [Maria Brito](https://dudabrito.netlify.app/)
+
+Se esta ferramenta te ajudou, [me paga um café no Ko-fi](https://ko-fi.com/dudapbrt) ☕
